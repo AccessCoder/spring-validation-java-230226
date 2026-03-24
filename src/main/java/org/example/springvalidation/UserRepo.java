@@ -25,4 +25,13 @@ public class UserRepo {
         users.put(user.getId(), user);
         return users.get(user.getId());
     }
+
+    public Optional<UserEntity> findByMobileNumber(String mobileNumber) {
+        for (UserEntity user : users.values()) {
+            if (user.getMobileNumber().equals(mobileNumber)) {
+                return Optional.of(user);
+            }
+        }
+        return Optional.empty();
+    }
 }
