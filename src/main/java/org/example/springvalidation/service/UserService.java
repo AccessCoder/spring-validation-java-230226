@@ -1,6 +1,7 @@
 package org.example.springvalidation.service;
 
 import org.example.springvalidation.UserRepo;
+import org.example.springvalidation.exceptions.UserNotFoundException;
 import org.example.springvalidation.model.UserData;
 import org.example.springvalidation.model.UserEntity;
 import org.springframework.stereotype.Service;
@@ -22,9 +23,9 @@ public class UserService {
         return userRepo.findAll();
     }
 
-    public UserEntity getUserById(String id){
+    public UserEntity getUserById(String id) throws UserNotFoundException {
         return userRepo.findById(id)
-                .orElseThrow();
+                .orElseThrow(() -> new UserNotFoundException("User with Id: " + id + " not found"));
     }
 
     public UserEntity saveNewUser(UserData newUser){
@@ -38,8 +39,8 @@ public class UserService {
         return userRepo.save(tempUser);
     }
 
-    public UserEntity getUserByMobileNumber(String mobile) {
+    public UserEntity getUserByMobileNumber(String mobile) throws UserNotFoundException {
         return userRepo.findByMobileNumber(mobile)
-                .orElseThrow();
+                .orElseThrow(() -> new UserNotFoundException("User with mobileNumber: " + mobile + " not found"));
     }
 }
