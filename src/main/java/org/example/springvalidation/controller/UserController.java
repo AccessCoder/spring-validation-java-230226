@@ -31,4 +31,9 @@ public class UserController {
     public UserEntity saveUser(@RequestBody UserData user) {
         return userService.saveNewUser(user);
     }
+
+    @GetMapping("/fetch")
+    public UserEntity findUserByMobileNumber(@RequestParam String mobile) {
+        return userService.getUserByMobileNumber(mobile);
+    }
 }
