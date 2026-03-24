@@ -37,4 +37,9 @@ public class UserService {
                 .build();
         return userRepo.save(tempUser);
     }
+
+    public UserEntity getUserByMobileNumber(String mobile) {
+        return userRepo.findByMobileNumber(mobile)
+                .orElseThrow();
+    }
 }
